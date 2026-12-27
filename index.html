@@ -3,284 +3,187 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Tài Liệu Học Tập WonO</title>
-  <script src="https://cdn.tailwindcss.com"></script>
-  <script>
-    window.MathJax = {
-      tex: { inlineMath: [['$', '$'], ['\\(', '\\)']] },
-      svg: { fontCache: 'global' }
-    };
-  </script>
-  <script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js"></script>
+  <title>Danh sách tài liệu</title>
+  <style>
+    :root {
+      --bg: #0b1020;
+      --panel: rgba(255, 255, 255, 0.06);
+      --border: rgba(255, 255, 255, 0.14);
+      --text: #eef2ff;
+      --muted: #9aa5c4;
+      --accent: #38bdf8;
+      --free: #34d399;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      min-height: 100vh;
+      font-family: system-ui, -apple-system, sans-serif;
+      color: var(--text);
+      background:
+        radial-gradient(circle at 18% 12%, rgba(56, 189, 248, 0.18), transparent 42%),
+        radial-gradient(circle at 85% 25%, rgba(129, 140, 248, 0.16), transparent 45%),
+        var(--bg);
+      padding: 40px 18px;
+    }
+
+    .wrap {
+      max-width: 780px;
+      margin: 0 auto;
+    }
+
+    h1 {
+      font-size: 1.65rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      margin-bottom: 6px;
+    }
+
+    .sub {
+      color: var(--muted);
+      font-size: 0.92rem;
+      margin-bottom: 24px;
+    }
+
+    .list {
+      display: grid;
+      gap: 12px;
+    }
+
+    .card {
+      position: relative;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      padding: 18px 20px;
+      border-radius: 16px;
+      background: var(--panel);
+      border: 1px solid var(--border);
+      backdrop-filter: blur(12px);
+      transition: transform 0.22s ease, border-color 0.22s ease, box-shadow 0.22s ease;
+    }
+
+    .card::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      border-radius: 16px;
+      background: linear-gradient(120deg, rgba(56, 189, 248, 0.12), transparent 60%);
+      opacity: 0;
+      transition: opacity 0.22s ease;
+      pointer-events: none;
+    }
+
+    .card:hover {
+      transform: translateY(-2px);
+      border-color: rgba(56, 189, 248, 0.45);
+      box-shadow: 0 14px 32px rgba(0, 0, 0, 0.28);
+    }
+
+    .card:hover::before {
+      opacity: 1;
+    }
+
+    .title {
+      font-weight: 600;
+      font-size: 1rem;
+      line-height: 1.4;
+    }
+
+    .meta {
+      margin-top: 4px;
+      font-size: 0.82rem;
+      color: var(--muted);
+    }
+
+    .price {
+      flex-shrink: 0;
+      font-weight: 700;
+      font-size: 0.98rem;
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+    }
+
+    .price.free {
+      color: var(--free);
+      border-color: rgba(52, 211, 153, 0.35);
+      background: rgba(52, 211, 153, 0.1);
+    }
+
+    .total {
+      margin-top: 16px;
+      padding: 16px 20px;
+      border-radius: 16px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: rgba(56, 189, 248, 0.09);
+      border: 1px solid rgba(56, 189, 248, 0.28);
+      font-weight: 600;
+    }
+
+    .total strong {
+      font-size: 1.12rem;
+      color: var(--accent);
+    }
+
+    @media (max-width: 560px) {
+      .card { flex-direction: column; align-items: flex-start; }
+    }
+  </style>
 </head>
-<body class="bg-slate-50 text-slate-800 min-h-screen flex flex-col">
-  <header class="bg-white border-b border-slate-200 sticky top-0 z-20">
-    <div class="max-w-6xl mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-3">
-      <div class="flex items-center gap-2.5">
-        <span class="w-9 h-9 rounded-xl bg-indigo-600 text-white font-bold flex items-center justify-center">W</span>
-        <div>
-          <h1 class="font-bold text-lg leading-tight">WonO</h1>
-          <p class="text-xs text-slate-500">Kho tài liệu &amp; bài giảng</p>
-        </div>
-      </div>
+<body>
+  <main class="wrap">
+    <h1>Tài liệu</h1>
+    <p class="sub">3 mục từ file đã gửi</p>
 
-      <nav class="flex flex-wrap items-center gap-1.5 text-sm" id="subjectNav">
-        <button data-subject="all" class="nav-btn px-3 py-1.5 rounded-lg bg-indigo-600 text-white font-medium">Tất cả</button>
-        <button data-subject="Toán" class="nav-btn px-3 py-1.5 rounded-lg hover:bg-slate-100">Toán</button>
-        <button data-subject="Ngữ văn" class="nav-btn px-3 py-1.5 rounded-lg hover:bg-slate-100">Ngữ văn</button>
-        <button data-subject="KHTN" class="nav-btn px-3 py-1.5 rounded-lg hover:bg-slate-100">KHTN</button>
-        <button data-subject="Tiếng Anh" class="nav-btn px-3 py-1.5 rounded-lg hover:bg-slate-100">Tiếng Anh</button>
-      </nav>
+    <section class="list" id="list"></section>
+
+    <div class="total">
+      <span>Tổng cộng</span>
+      <strong id="total">0đ</strong>
     </div>
-  </header>
-
-  <main class="max-w-6xl w-full mx-auto px-4 py-6 flex-1 space-y-6">
-    <section class="grid md:grid-cols-3 gap-4">
-      <div class="md:col-span-2 bg-white border border-slate-200 rounded-2xl p-4 shadow-sm">
-        <label for="searchInput" class="block text-xs font-semibold uppercase tracking-wide text-slate-500 mb-2">Tìm kiếm tài liệu</label>
-        <input id="searchInput" type="search" placeholder="Nhập tên chuyên đề, đề kiểm tra, công thức..."
-          class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-indigo-500" />
-      </div>
-
-      <div class="bg-white border border-slate-200 rounded-2xl p-4 shadow-sm flex flex-col justify-between">
-        <div class="text-xs font-semibold uppercase tracking-wide text-slate-500">Thêm liên kết Drive / Video</div>
-        <button id="openAddModal" type="button"
-          class="mt-2 w-full py-2.5 px-4 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-medium text-sm transition">
-          + Thêm tài liệu
-        </button>
-      </div>
-    </section>
-
-    <section id="resourceGrid" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-4"></section>
-
-    <section class="grid lg:grid-cols-3 gap-6 pt-2">
-      <div id="viewerPanel" class="lg:col-span-2 bg-white border border-slate-200 rounded-2xl p-5 shadow-sm min-h-[320px]">
-        <p class="text-slate-500 text-sm">Chọn một thẻ tài liệu ở trên để xem nội dung hoặc mở bài giảng video.</p>
-      </div>
-
-      <aside class="bg-white border border-slate-200 rounded-2xl p-5 shadow-sm flex flex-col">
-        <h2 class="font-semibold text-base mb-1">Atech — Trợ lý Tiếng Anh</h2>
-        <p class="text-xs text-slate-500 mb-3">Nhập câu hỏi ngữ pháp, từ vựng hoặc bài tập ngắn để nhận gợi ý giải.</p>
-        <div id="chatLog" class="flex-1 space-y-2.5 max-h-64 overflow-y-auto mb-3 text-sm">
-          <div class="p-2.5 rounded-xl bg-slate-100 text-slate-700">
-            Gửi câu cần phân tích thì, giới từ hoặc viết lại câu (VD: <em>She has lived here since 2020.</em>).
-          </div>
-        </div>
-        <form id="chatForm" class="flex gap-2">
-          <input id="chatInput" type="text" required placeholder="Nhập câu Tiếng Anh..."
-            class="flex-1 px-3 py-2 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500" />
-          <button type="submit" class="px-3.5 py-2 rounded-xl bg-slate-900 text-white text-sm font-medium">Giải</button>
-        </form>
-      </aside>
-    </section>
   </main>
 
-  <dialog id="addDialog" class="rounded-2xl p-0 backdrop:bg-slate-900/40 w-full max-w-md border border-slate-200">
-    <form id="addForm" method="dialog" class="p-5 space-y-3 bg-white">
-      <div class="flex items-center justify-between">
-        <h3 class="font-semibold text-base">Thêm tài liệu mới</h3>
-        <button type="button" id="closeAddModal" class="text-slate-400 hover:text-slate-700 text-lg">&times;</button>
-      </div>
-      <input name="title" required placeholder="Tên tài liệu" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm" />
-      <select name="subject" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm">
-        <option value="Toán">Toán</option>
-        <option value="Ngữ văn">Ngữ văn</option>
-        <option value="KHTN">KHTN</option>
-        <option value="Tiếng Anh">Tiếng Anh</option>
-      </select>
-      <input name="driveUrl" type="url" required placeholder="Link Google Drive (https://drive.google.com/...)" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm" />
-      <input name="videoUrl" type="url" placeholder="Link video bài giảng (tùy chọn)" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm" />
-      <textarea name="note" rows="2" placeholder="Ghi chú hoặc công thức ($...$)" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm"></textarea>
-      <div class="flex justify-end gap-2 pt-1">
-        <button type="button" id="cancelAddModal" class="px-3.5 py-2 rounded-xl border border-slate-300 text-sm">Hủy</button>
-        <button type="submit" class="px-4 py-2 rounded-xl bg-indigo-600 text-white text-sm font-medium">Lưu</button>
-      </div>
-    </form>
-  </dialog>
-
-  <footer class="border-t border-slate-200 bg-white py-4 text-center text-xs text-slate-500">
-    WonO — Kho học liệu cá nhân
-  </footer>
-
   <script>
-    const STORAGE_KEY = 'wono_resources_v1';
-    const defaultResources = [
+    const items = [
       {
-        id: '1',
-        title: 'Chuyên đề biểu thức đại số & công thức',
-        subject: 'Toán',
-        driveUrl: 'https://drive.google.com/',
-        videoUrl: '',
-        note: 'Ôn tập hằng đẳng thức: $(a+b)^2 = a^2 + 2ab + b^2$ và rút gọn biểu thức.'
+        title: "Đề kiểm tra học kì I Toán 7 (Trường THCS Dương Bá Trạc, 2026–2027)",
+        note: "Free",
+        price: 0
       },
       {
-        id: '2',
-        title: 'Dàn ý nghị luận & đọc hiểu trọng tâm',
-        subject: 'Ngữ văn',
-        driveUrl: 'https://drive.google.com/',
-        videoUrl: '',
-        note: 'Hệ thống luận điểm, dẫn chứng và bước trả lời câu hỏi đọc hiểu.'
+        title: "400 bài tập Hóa học 8 (Ngô Ngọc An)",
+        note: "Bản scan chương trình cũ",
+        price: 12000
       },
       {
-        id: '3',
-        title: 'Phản ứng hóa học & bài tập định lượng',
-        subject: 'KHTN',
-        driveUrl: 'https://drive.google.com/',
-        videoUrl: '',
-        note: 'Cân bằng phương trình và tính theo công thức $n = \\frac{m}{M}$.'
-      },
-      {
-        id: '4',
-        title: 'Tổng hợp thì & cụm động từ cơ bản',
-        subject: 'Tiếng Anh',
-        driveUrl: 'https://drive.google.com/',
-        videoUrl: '',
-        note: 'Bảng dấu hiệu nhận biết hiện tại hoàn thành, quá khứ đơn và bị động.'
+        title: "Bài tập nâng cao Hóa học 8 (Nguyễn Xuân Trường)",
+        note: "Bản scan chương trình cũ, thiếu trang cuối",
+        price: 14000
       }
     ];
 
-    let resources = JSON.parse(localStorage.getItem(STORAGE_KEY) || 'null') || defaultResources;
-    let activeSubject = 'all';
-    let searchQuery = '';
+    const fmt = (n) => n.toLocaleString("vi-VN") + "đ";
+    const listEl = document.getElementById("list");
 
-    const grid = document.getElementById('resourceGrid');
-    const viewer = document.getElementById('viewerPanel');
-
-    function saveResources() {
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(resources));
-    }
-
-    function toEmbedVideo(url) {
-      if (!url) return '';
-      const yt = url.match(/(?:youtu\.be\/|v=)([\w-]+)/);
-      return yt ? `https://www.youtube.com/embed/${yt[1]}` : url;
-    }
-
-    function renderResources() {
-      const filtered = resources.filter((item) => {
-        const matchSubject = activeSubject === 'all' || item.subject === activeSubject;
-        const q = searchQuery.trim().toLowerCase();
-        const matchText = !q || item.title.toLowerCase().includes(q) || item.note.toLowerCase().includes(q);
-        return matchSubject && matchText;
-      });
-
-      grid.innerHTML = filtered.map((item) => `
-        <article class="bg-white border border-slate-200 rounded-2xl p-4 shadow-sm flex flex-col justify-between gap-3">
-          <div>
-            <span class="inline-block text-xs font-medium px-2.5 py-0.5 rounded-full bg-indigo-50 text-indigo-700 mb-2">${item.subject}</span>
-            <h3 class="font-semibold text-base leading-snug">${item.title}</h3>
-            <p class="text-sm text-slate-600 mt-1.5 line-clamp-2">${item.note}</p>
-          </div>
-          <div class="flex items-center justify-between pt-2 border-t border-slate-100 text-sm">
-            <button type="button" data-id="${item.id}" class="view-btn text-indigo-600 font-medium hover:underline">Xem bài</button>
-            <a href="${item.driveUrl}" target="_blank" rel="noopener" class="text-slate-500 hover:text-slate-800">Drive ↗</a>
-          </div>
-        </article>
-      `).join('') || '<p class="text-slate-500 text-sm col-span-full">Không có tài liệu phù hợp.</p>';
-
-      document.querySelectorAll('.view-btn').forEach((btn) => {
-        btn.addEventListener('click', () => openViewer(btn.dataset.id));
-      });
-
-      if (window.MathJax?.typesetPromise) {
-        MathJax.typesetPromise([grid]);
-      }
-    }
-
-    function openViewer(id) {
-      const item = resources.find((r) => r.id === id);
-      if (!item) return;
-      const embed = toEmbedVideo(item.videoUrl);
-      viewer.innerHTML = `
-        <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
-          <div>
-            <span class="text-xs font-medium px-2.5 py-0.5 rounded-full bg-indigo-50 text-indigo-700">${item.subject}</span>
-            <h2 class="text-xl font-bold mt-1">${item.title}</h2>
-          </div>
-          <a href="${item.driveUrl}" target="_blank" rel="noopener" class="px-3.5 py-2 rounded-xl bg-slate-900 text-white text-sm">Mở Google Drive</a>
+    listEl.innerHTML = items.map((item) => `
+      <article class="card">
+        <div>
+          <div class="title">${item.title}</div>
+          <div class="meta">${item.note}</div>
         </div>
-        <p class="text-slate-700 text-sm leading-relaxed mb-4">${item.note}</p>
-        ${embed ? `
-          <div class="aspect-video rounded-xl overflow-hidden bg-slate-100 border border-slate-200">
-            <iframe src="${embed}" class="w-full h-full" allowfullscreen loading="lazy"></iframe>
-          </div>
-        ` : '<div class="p-4 rounded-xl bg-slate-50 border border-dashed border-slate-300 text-sm text-slate-500">Chưa gắn video bài giảng cho mục này.</div>'}
-      `;
-      if (window.MathJax?.typesetPromise) {
-        MathJax.typesetPromise([viewer]);
-      }
-    }
+        <div class="price ${item.price === 0 ? "free" : ""}">${item.price === 0 ? "0đ" : fmt(item.price)}</div>
+      </article>
+    `).join("");
 
-    document.querySelectorAll('.nav-btn').forEach((btn) => {
-      btn.addEventListener('click', () => {
-        activeSubject = btn.dataset.subject;
-        document.querySelectorAll('.nav-btn').forEach((b) => {
-          b.className = 'nav-btn px-3 py-1.5 rounded-lg hover:bg-slate-100';
-        });
-        btn.className = 'nav-btn px-3 py-1.5 rounded-lg bg-indigo-600 text-white font-medium';
-        renderResources();
-      });
-    });
-
-    document.getElementById('searchInput').addEventListener('input', (e) => {
-      searchQuery = e.target.value;
-      renderResources();
-    });
-
-    const dialog = document.getElementById('addDialog');
-    document.getElementById('openAddModal').addEventListener('click', () => dialog.showModal());
-    document.getElementById('closeAddModal').addEventListener('click', () => dialog.close());
-    document.getElementById('cancelAddModal').addEventListener('click', () => dialog.close());
-
-    document.getElementById('addForm').addEventListener('submit', (e) => {
-      const fd = new FormData(e.target);
-      resources.unshift({
-        id: String(Date.now()),
-        title: fd.get('title').trim(),
-        subject: fd.get('subject'),
-        driveUrl: fd.get('driveUrl').trim(),
-        videoUrl: fd.get('videoUrl').trim(),
-        note: fd.get('note').trim()
-      });
-      saveResources();
-      renderResources();
-      e.target.reset();
-      dialog.close();
-    });
-
-    function analyzeEnglish(text) {
-      const lower = text.toLowerCase();
-      const hints = [];
-      if (/\b(since|for|already|yet|have|has)\b/.test(lower)) {
-        hints.push('Dấu hiệu dễ gặp ở **Hiện tại hoàn thành** (nhớ phân biệt *since* + mốc thời gian, *for* + khoảng thời gian).');
-      }
-      if (/\b(yesterday|ago|last)\b/.test(lower)) {
-        hints.push('Có dấu hiệu **Quá khứ đơn** (kiểm tra động từ bất quy tắc cột 2).');
-      }
-      if (/\b(am|is|are|was|were)\s+\w+ed\b/.test(lower)) {
-        hints.push('Có cấu trúc giống **câu bị động** (kiểm tra chủ ngữ có chịu tác động không).');
-      }
-      if (!hints.length) {
-        hints.push('Xác định chủ ngữ, động từ chính và trạng từ chỉ thời gian trước; nếu là trắc nghiệm thì loại các đáp án sai thì/số ít-nhiều.');
-      }
-      return hints.join(' ');
-    }
-
-    const chatLog = document.getElementById('chatLog');
-    document.getElementById('chatForm').addEventListener('submit', (e) => {
-      e.preventDefault();
-      const input = document.getElementById('chatInput');
-      const text = input.value.trim();
-      if (!text) return;
-      chatLog.insertAdjacentHTML('beforeend', `
-        <div class="p-2.5 rounded-xl bg-indigo-50 text-indigo-900 ml-6">${text}</div>
-        <div class="p-2.5 rounded-xl bg-slate-100 text-slate-700 mr-4">${analyzeEnglish(text)}</div>
-      `);
-      chatLog.scrollTop = chatLog.scrollHeight;
-      input.value = '';
-    });
-
-    renderResources();
+    document.getElementById("total").textContent = fmt(
+      items.reduce((sum, item) => sum + item.price, 0)
+    );
   </script>
 </body>
 </html>
