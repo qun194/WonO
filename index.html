@@ -1,689 +1,953 @@
 <!DOCTYPE html>
-<html lang="vi">
+<html lang="vi" class="light">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Tài liệu — Xem thử trang đầu & BVBank</title>
+  <title>WonO — Kho Tài Liệu Hóa Học 8</title>
+  <!-- Load Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            apple: ['-apple-system', 'BlinkMacSystemFont', '"SF Pro Display"', '"SF Pro Text"', '"Inter"', 'sans-serif'],
+          },
+          colors: {
+            appleBlue: '#007AFF',
+            appleGreen: '#34C759',
+            appleOrange: '#FF9500',
+            appleRed: '#FF3B30',
+            appleYellow: '#FFCC00',
+          }
+        }
+      }
+    }
+  </script>
+  <!-- Load Google Font Inter as fallback -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <!-- Load Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
   <style>
     :root {
-      --bg: #070b14;
-      --surface: #0f172a;
-      --surface-2: #162238;
-      --ink: #f8fafc;
-      --muted: #94a3b8;
-      --line: rgba(148, 163, 184, 0.18);
-      --amber: #f59e0b;
-      --emerald: #10b981;
-      --cyan: #22d3ee;
+      --spring: cubic-bezier(0.22, 1, 0.36, 1);
+      --glass-bg: rgba(255, 255, 255, 0.72);
+      --glass-border: rgba(255, 255, 255, 0.85);
+      --card-bg: rgba(255, 255, 255, 0.82);
+      --card-shadow: 0 12px 32px -12px rgba(15, 23, 42, 0.08), 0 4px 12px -4px rgba(15, 23, 42, 0.04);
+      --card-shadow-hover: 0 24px 48px -16px rgba(0, 122, 255, 0.14), 0 8px 20px -6px rgba(15, 23, 42, 0.08);
     }
 
-    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html.dark {
+      --glass-bg: rgba(28, 28, 30, 0.72);
+      --glass-border: rgba(255, 255, 255, 0.12);
+      --card-bg: rgba(36, 36, 38, 0.78);
+      --card-shadow: 0 12px 32px -12px rgba(0, 0, 0, 0.45), 0 4px 12px -4px rgba(0, 0, 0, 0.25);
+      --card-shadow-hover: 0 24px 48px -16px rgba(10, 132, 255, 0.28), 0 8px 20px -6px rgba(0, 0, 0, 0.45);
+    }
+
+    * {
+      -webkit-tap-highlight-color: transparent;
+    }
 
     body {
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Inter", sans-serif;
+      transition: background-color 0.4s var(--spring), color 0.4s var(--spring);
       min-height: 100vh;
-      font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
-      color: var(--ink);
-      background:
-        radial-gradient(circle at 12% 8%, rgba(34, 211, 238, 0.14), transparent 36%),
-        radial-gradient(circle at 88% 12%, rgba(245, 158, 11, 0.1), transparent 38%),
-        var(--bg);
-      padding: 26px 16px 64px;
+      overflow-x: hidden;
     }
 
-    .app { max-width: 1120px; margin: 0 auto; }
-
-    .top-bar {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      align-items: center;
-      gap: 16px;
-      padding: 20px 24px;
-      border-radius: 22px;
-      background: linear-gradient(135deg, rgba(22, 34, 56, 0.92), rgba(15, 23, 42, 0.92));
-      border: 1px solid var(--line);
-      margin-bottom: 16px;
-      box-shadow: 0 22px 50px rgba(0, 0, 0, 0.35);
+    /* macOS Sequoia soft mesh gradient background */
+    .mesh-bg {
+      background-color: #f5f7fb;
+      background-image:
+        radial-gradient(at 12% 14%, rgba(186, 224, 255, 0.65) 0px, transparent 52%),
+        radial-gradient(at 88% 12%, rgba(214, 234, 255, 0.55) 0px, transparent 48%),
+        radial-gradient(at 78% 84%, rgba(209, 250, 229, 0.42) 0px, transparent 50%),
+        radial-gradient(at 18% 82%, rgba(226, 232, 240, 0.65) 0px, transparent 50%);
+      background-attachment: fixed;
     }
 
-    .top-bar h1 { font-size: 1.5rem; letter-spacing: -0.02em; }
-    .top-bar p { color: var(--muted); font-size: 0.9rem; margin-top: 4px; }
-
-    .pills { display: flex; flex-wrap: wrap; gap: 8px; }
-    .pill {
-      padding: 8px 12px;
-      border-radius: 999px;
-      font-size: 0.8rem;
-      font-weight: 600;
-      border: 1px solid var(--line);
-      background: rgba(255, 255, 255, 0.04);
-    }
-    .pill.amber { border-color: rgba(245, 158, 11, 0.45); color: #fde68a; background: rgba(245, 158, 11, 0.12); }
-
-    .toolbar {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 10px;
-      margin-bottom: 18px;
+    html.dark .mesh-bg {
+      background-color: #0b0c10;
+      background-image:
+        radial-gradient(at 12% 14%, rgba(10, 132, 255, 0.16) 0px, transparent 50%),
+        radial-gradient(at 88% 12%, rgba(48, 209, 88, 0.08) 0px, transparent 45%),
+        radial-gradient(at 78% 84%, rgba(94, 92, 230, 0.12) 0px, transparent 50%),
+        radial-gradient(at 18% 82%, rgba(28, 28, 30, 0.85) 0px, transparent 55%);
     }
 
-    .input, .select, .btn {
-      border-radius: 14px;
-      border: 1px solid var(--line);
-      background: var(--surface);
-      color: var(--ink);
-      font-size: 0.92rem;
-    }
-    .input { flex: 1 1 250px; padding: 11px 15px; outline: none; }
-    .input:focus { border-color: var(--cyan); box-shadow: 0 0 0 3px rgba(34, 211, 238, 0.15); }
-    .select { padding: 11px 14px; outline: none; }
-
-    .btn {
-      padding: 10px 14px;
-      font-weight: 600;
-      cursor: pointer;
-      transition: transform 0.15s ease, border-color 0.15s ease, background 0.15s ease;
-    }
-    .btn:hover { transform: translateY(-1px); border-color: var(--cyan); }
-    .btn.cyan { background: rgba(34, 211, 238, 0.16); border-color: rgba(34, 211, 238, 0.55); color: #cffafe; }
-    .btn.copied { background: rgba(16, 185, 129, 0.22); border-color: rgba(16, 185, 129, 0.65); color: #a7f3d0; }
-    .btn.sm { padding: 7px 11px; font-size: 0.8rem; border-radius: 10px; }
-
-    .grid {
-      display: grid;
-      grid-template-columns: 0.95fr 1.35fr;
-      gap: 18px;
-      align-items: start;
+    /* Glassmorphism Navigation */
+    .apple-glass {
+      background: var(--glass-bg);
+      backdrop-filter: blur(24px) saturate(180%);
+      -webkit-backdrop-filter: blur(24px) saturate(180%);
+      border-bottom: 1px solid var(--glass-border);
     }
 
-    .panel {
-      background: var(--surface);
-      border: 1px solid var(--line);
-      border-radius: 22px;
-      padding: 18px;
-      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.25);
+    /* Apple Card Style */
+    .apple-card {
+      background: var(--card-bg);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border-radius: 24px;
+      border: 1px solid rgba(255, 255, 255, 0.7);
+      box-shadow: var(--card-shadow);
+      transition: transform 0.42s var(--spring), box-shadow 0.42s var(--spring), border-color 0.3s ease;
     }
 
-    .panel-head {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 10px;
-      margin-bottom: 14px;
-      font-weight: 700;
-      font-size: 0.95rem;
+    html.dark .apple-card {
+      border-color: rgba(255, 255, 255, 0.1);
     }
 
-    .stack { display: grid; gap: 12px; }
-
-    .doc-card {
-      --mx: 50%;
-      --my: 50%;
-      width: 100%;
-      text-align: left;
-      padding: 16px 18px;
-      border-radius: 16px;
-      border: 1px solid var(--line);
-      background:
-        radial-gradient(240px circle at var(--mx) var(--my), rgba(34, 211, 238, 0.16), transparent 70%),
-        var(--surface-2);
-      color: inherit;
-      cursor: pointer;
-      transition: transform 0.18s ease, border-color 0.18s ease;
-    }
-    .doc-card:hover { transform: translateY(-2px) scale(1.008); border-color: rgba(34, 211, 238, 0.55); }
-    .doc-card.selected {
-      border-color: var(--amber);
-      box-shadow: 0 0 0 1px rgba(245, 158, 11, 0.4), 0 12px 26px rgba(245, 158, 11, 0.12);
+    .apple-card:hover {
+      transform: translateY(-6px) scale(1.012);
+      box-shadow: var(--card-shadow-hover);
+      border-color: rgba(0, 122, 255, 0.3);
     }
 
-    .doc-top { display: flex; justify-content: space-between; gap: 12px; align-items: start; }
-    .doc-name { font-weight: 700; font-size: 0.97rem; line-height: 1.4; }
-    .doc-note { color: var(--muted); font-size: 0.82rem; margin-top: 6px; }
-    .doc-foot { display: flex; justify-content: space-between; align-items: center; margin-top: 10px; font-size: 0.76rem; color: var(--cyan); }
-
-    .chip {
-      flex-shrink: 0;
-      padding: 5px 11px;
-      border-radius: 999px;
-      font-weight: 700;
-      font-size: 0.85rem;
-      background: rgba(245, 158, 11, 0.14);
-      color: #fde68a;
-      border: 1px solid rgba(245, 158, 11, 0.35);
+    .apple-card:active {
+      transform: translateY(-2px) scale(0.99);
     }
-    .chip.free { background: rgba(16, 185, 129, 0.16); color: #a7f3d0; border-color: rgba(16, 185, 129, 0.4); }
 
-    .right-col { display: grid; gap: 16px; }
-
-    /* Khung xem thử trang đầu */
-    .preview-frame {
+    /* iOS Toggle Switch */
+    .ios-switch {
       position: relative;
-      border-radius: 16px;
-      background: #0b1120;
-      border: 1px solid var(--line);
-      padding: 16px;
+      width: 52px;
+      height: 30px;
+      border-radius: 9999px;
+      background: #e5e5ea;
+      transition: background 0.35s var(--spring);
+      cursor: pointer;
+    }
+    html.dark .ios-switch {
+      background: #39393d;
+    }
+    .ios-switch-thumb {
+      position: absolute;
+      top: 3px;
+      left: 3px;
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      background: #ffffff;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.18);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: transform 0.38s var(--spring);
+    }
+    html.dark .ios-switch-thumb {
+      transform: translateX(22px);
+      background: #1c1c1e;
+    }
+
+    /* Dynamic Island Toast */
+    #dynamicIsland {
+      position: fixed;
+      top: 16px;
+      left: 50%;
+      transform: translate(-50%, -120px) scale(0.75);
+      opacity: 0;
+      pointer-events: none;
+      transition: transform 0.48s var(--spring), opacity 0.35s ease;
+      z-index: 100;
+    }
+    #dynamicIsland.show {
+      transform: translate(-50%, 0) scale(1);
+      opacity: 1;
+    }
+
+    /* Modal / iOS Sheet Transition */
+    .modal-backdrop {
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.32s ease;
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+    }
+    .modal-backdrop.open {
+      opacity: 1;
+      pointer-events: auto;
+    }
+    .modal-sheet {
+      transform: translateY(36px) scale(0.96);
+      opacity: 0;
+      transition: transform 0.42s var(--spring), opacity 0.32s ease;
+    }
+    .modal-backdrop.open .modal-sheet {
+      transform: translateY(0) scale(1);
+      opacity: 1;
+    }
+
+    /* Apple Card Wallet Gradient */
+    .apple-wallet-card {
+      background: linear-gradient(135deg, #1c1c1e 0%, #2c2c2e 48%, #0f172a 100%);
+      position: relative;
       overflow: hidden;
     }
-
-    .sheet {
-      position: relative;
-      min-height: 290px;
-      border-radius: 12px;
-      background: #f8fafc;
-      color: #0f172a;
-      padding: 24px 26px;
-      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.45);
-      overflow: hidden;
-      animation: pageIn 0.28s ease;
-    }
-
-    @keyframes pageIn {
-      from { opacity: 0; transform: translateY(8px); }
-      to { opacity: 1; transform: translateY(0); }
-    }
-
-    .sheet-watermark {
+    .apple-wallet-card::before {
+      content: '';
       position: absolute;
       inset: 0;
-      display: grid;
-      place-items: center;
-      font-size: 2.2rem;
-      font-weight: 900;
-      letter-spacing: 0.22em;
-      color: rgba(15, 23, 42, 0.06);
-      transform: rotate(-22deg);
+      background:
+        radial-gradient(circle at 85% 20%, rgba(0, 122, 255, 0.38), transparent 45%),
+        radial-gradient(circle at 15% 85%, rgba(52, 199, 89, 0.25), transparent 45%);
       pointer-events: none;
-      user-select: none;
     }
 
-    .sheet-badge {
-      display: inline-block;
-      font-size: 0.72rem;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.08em;
-      padding: 4px 10px;
+    /* A4 Paper Preview */
+    .a4-paper {
+      aspect-ratio: 210 / 297;
+      box-shadow: 0 12px 30px -10px rgba(0, 0, 0, 0.16), 0 2px 6px rgba(0, 0, 0, 0.06);
+      transition: transform 0.35s var(--spring), box-shadow 0.35s var(--spring);
+    }
+    .a4-paper.zoomed {
+      transform: scale(1.03);
+      box-shadow: 0 20px 42px -12px rgba(0, 122, 255, 0.22);
+      z-index: 10;
+    }
+
+    /* Staggered card fade in */
+    @keyframes popIn {
+      from { opacity: 0; transform: translateY(14px) scale(0.97); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+    .card-animate {
+      animation: popIn 0.45s var(--spring) both;
+    }
+
+    /* Custom sleek scrollbar */
+    ::-webkit-scrollbar {
+      width: 8px;
+      height: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: transparent;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: rgba(148, 163, 184, 0.45);
       border-radius: 999px;
-      background: #e0f2fe;
-      color: #0369a1;
-      margin-bottom: 12px;
     }
-
-    .sheet h3 { font-size: 1.15rem; line-height: 1.35; margin-bottom: 8px; }
-    .sheet .s-meta { font-size: 0.85rem; color: #475569; margin-bottom: 14px; }
-    .sheet .lines { display: grid; gap: 8px; margin-top: 12px; }
-    .sheet .line { height: 10px; border-radius: 999px; background: #cbd5e1; opacity: 0.75; }
-    .sheet .line.short { width: 68%; }
-
-    .sheet-media {
-      width: 100%;
-      height: 360px;
-      border: 0;
-      border-radius: 12px;
-      background: #fff;
-      display: block;
-    }
-
-    .sheet-img {
-      width: 100%;
-      max-height: 380px;
-      object-fit: contain;
-      border-radius: 12px;
-      background: #fff;
-      display: block;
-    }
-
-    /* Thông tin mua hàng ở dưới trang xem thử */
-    .buy-box {
-      display: grid;
-      gap: 10px;
-      margin-top: 14px;
-      padding-top: 14px;
-      border-top: 1px dashed var(--line);
-    }
-
-    .kv {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 12px;
-      padding: 11px 14px;
-      border-radius: 14px;
-      background: rgba(7, 11, 20, 0.7);
-      border: 1px solid var(--line);
-    }
-    .kv small { display: block; color: var(--muted); font-size: 0.75rem; margin-bottom: 2px; }
-    .kv strong { font-size: 0.92rem; word-break: break-all; }
-
-    .steps {
-      padding: 13px 16px 13px 32px;
-      border-radius: 14px;
-      background: rgba(34, 211, 238, 0.07);
-      border: 1px solid rgba(34, 211, 238, 0.25);
-      display: grid;
-      gap: 6px;
-      font-size: 0.88rem;
-      line-height: 1.45;
-    }
-
-    /* Trợ lý ảo */
-    .quick-prompts { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 10px; }
-    .q-chip {
-      padding: 5px 10px;
-      border-radius: 999px;
-      font-size: 0.76rem;
-      border: 1px solid var(--line);
-      background: var(--surface-2);
-      color: #cbd5e1;
-      cursor: pointer;
-    }
-    .q-chip:hover { border-color: var(--cyan); color: #fff; }
-
-    .chat-stream {
-      display: grid;
-      gap: 8px;
-      max-height: 210px;
-      overflow-y: auto;
-      margin-bottom: 10px;
-      font-size: 0.88rem;
-    }
-    .bubble { padding: 10px 12px; border-radius: 14px; line-height: 1.45; animation: pageIn 0.2s ease; }
-    .bubble.ai { background: var(--surface-2); border: 1px solid var(--line); }
-    .bubble.me { background: rgba(34, 211, 238, 0.16); border: 1px solid rgba(34, 211, 238, 0.35); margin-left: 28px; }
-    .chat-row { display: flex; gap: 8px; }
-
-    dialog.dlg {
-      margin: auto;
-      width: min(500px, calc(100vw - 24px));
-      border-radius: 20px;
-      border: 1px solid var(--line);
-      background: var(--surface);
-      color: var(--ink);
-      padding: 20px;
-    }
-    dialog::backdrop { background: rgba(2, 6, 23, 0.75); backdrop-filter: blur(4px); }
-
-    .toast {
-      position: fixed;
-      right: 18px;
-      bottom: 18px;
-      padding: 10px 14px;
-      border-radius: 12px;
-      background: #06283d;
-      border: 1px solid var(--cyan);
-      color: #e0f2fe;
-      font-size: 0.85rem;
-      opacity: 0;
-      transform: translateY(8px);
-      transition: 0.2s ease;
-      pointer-events: none;
-      z-index: 40;
-    }
-    .toast.on { opacity: 1; transform: translateY(0); }
-
-    @media (max-width: 900px) {
-      .grid { grid-template-columns: 1fr; }
+    ::-webkit-scrollbar-thumb:hover {
+      background: rgba(100, 116, 139, 0.65);
     }
   </style>
 </head>
-<body>
-  <div class="app">
-    <header class="top-bar">
-      <div>
-        <h1>Kho tài liệu — Xem thử trang đầu</h1>
-        <p>Nhấn vào từng tài liệu để mở trang đầu xem thử và lấy thông tin mua hàng ngay bên dưới.</p>
+<body class="mesh-bg text-slate-900 dark:text-slate-100 antialiased">
+
+  <!-- Dynamic Island Toast Notification -->
+  <div id="dynamicIsland" class="bg-black text-white px-5 py-2.5 rounded-full shadow-2xl border border-white/15 flex items-center gap-2.5 text-sm font-medium max-w-[92vw]">
+    <span class="w-5 h-5 rounded-full bg-appleGreen/20 text-appleGreen flex items-center justify-center shrink-0">
+      <i data-lucide="check" class="w-3.5 h-3.5"></i>
+    </span>
+    <span id="dynamicIslandText" class="truncate">WonO • Đã sao chép!</span>
+  </div>
+
+  <!-- macOS Glass Navigation Bar -->
+  <nav class="sticky top-0 z-40 apple-glass">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-4">
+      <!-- Left: macOS Traffic Lights + Brand -->
+      <div class="flex items-center gap-4 min-w-0">
+        <div class="hidden sm:flex items-center gap-2 shrink-0" aria-hidden="true">
+          <span class="w-3 h-3 rounded-full bg-[#FF5F56] shadow-inner border border-black/10"></span>
+          <span class="w-3 h-3 rounded-full bg-[#FFBD2E] shadow-inner border border-black/10"></span>
+          <span class="w-3 h-3 rounded-full bg-[#27C93F] shadow-inner border border-black/10"></span>
+        </div>
+        <div class="flex items-center gap-2.5 min-w-0">
+          <div class="w-8 h-8 rounded-xl bg-gradient-to-br from-appleBlue to-cyan-500 text-white flex items-center justify-center shadow-sm shrink-0">
+            <i data-lucide="flask-conical" class="w-4 h-4"></i>
+          </div>
+          <span class="font-extrabold tracking-tight text-base sm:text-lg truncate">WonO</span>
+        </div>
       </div>
-      <div class="pills">
-        <span class="pill amber">BVBank • 99ZP26236M69873057</span>
-        <span class="pill">Zalo: 0394106561</span>
+
+      <!-- Right: iOS Dark Mode Switch -->
+      <div class="flex items-center gap-3 shrink-0">
+        <button
+          id="themeToggle"
+          class="ios-switch"
+          aria-label="Chuyển đổi giao diện Sáng / Tối"
+          title="Sáng / Tối"
+        >
+          <span class="ios-switch-thumb">
+            <i id="themeIcon" data-lucide="sun" class="w-3.5 h-3.5 text-amber-500"></i>
+          </span>
+        </button>
       </div>
+    </div>
+  </nav>
+
+  <!-- Main Content -->
+  <main class="max-w-6xl mx-auto px-4 sm:px-6 pt-10 sm:pt-14 pb-20">
+
+    <!-- Hero Title -->
+    <header class="text-center max-w-2xl mx-auto mb-10">
+      <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/70 dark:bg-white/10 border border-black/5 dark:border-white/10 shadow-sm text-xs font-semibold text-appleBlue dark:text-sky-400 mb-4">
+        <i data-lucide="sparkles" class="w-3.5 h-3.5"></i>
+        WonO • Tài Liệu Hóa Học 8 Tuyển Chọn
+      </div>
+      <h1 class="text-4xl sm:text-5xl font-extrabold tracking-tight text-slate-900 dark:text-white leading-tight">
+        WonO
+      </h1>
+      <p class="mt-3.5 text-slate-600 dark:text-slate-400 text-base sm:text-lg leading-relaxed">
+        Chạm vào từng tài liệu để xem trước nội dung, nhận link tải miễn phí hoặc xem thông tin chuyển khoản nhanh chóng.
+      </p>
     </header>
 
-    <div class="toolbar">
-      <input id="q" class="input" type="search" placeholder="Tìm tài liệu..." />
-      <select id="mode" class="select">
-        <option value="all">Tất cả</option>
-        <option value="free">Miễn phí (0đ)</option>
-        <option value="paid">Có phí</option>
-      </select>
-      <button id="btnCfg" class="btn" type="button">Đổi STK / Zalo</button>
-      <a id="btnZaloTop" class="btn cyan" href="https://zalo.me/0394106561" target="_blank" rel="noopener" style="text-decoration:none;">Mở Zalo</a>
+    <!-- Spotlight / Safari Pill Search Bar & Filter Chips -->
+    <section class="max-w-2xl mx-auto mb-12 space-y-4">
+      <div class="relative group">
+        <i data-lucide="search" class="w-5 h-5 text-slate-400 absolute left-5 top-1/2 -translate-y-1/2 pointer-events-none transition group-focus-within:text-appleBlue"></i>
+        <input
+          id="searchInput"
+          type="text"
+          placeholder="Tìm theo tên tài liệu, mã tài liệu (HH03, HH04, HH05)..."
+          class="w-full pl-12 pr-12 py-3.5 rounded-full bg-white/85 dark:bg-[#1c1c1e]/85 backdrop-blur-xl border border-black/5 dark:border-white/10 shadow-[0_8px_24px_-8px_rgba(15,23,42,0.08)] text-slate-900 dark:text-white placeholder-slate-400 focus:outline-none focus:ring-4 focus:ring-appleBlue/15 focus:border-appleBlue/50 transition text-sm sm:text-base"
+        />
+        <button
+          id="clearSearchBtn"
+          class="hidden absolute right-4 top-1/2 -translate-y-1/2 w-6 h-6 rounded-full bg-slate-200 dark:bg-slate-700 text-slate-500 dark:text-slate-300 flex items-center justify-center hover:bg-slate-300 dark:hover:bg-slate-600 transition"
+          aria-label="Xóa từ khóa"
+        >
+          <i data-lucide="x" class="w-3.5 h-3.5"></i>
+        </button>
+      </div>
+
+      <!-- Segmented Filter Chips -->
+      <div class="flex items-center justify-center gap-2 flex-wrap">
+        <button data-filter="all" class="filter-chip px-4 py-1.5 rounded-full text-sm font-semibold transition active:scale-95 bg-slate-900 text-white dark:bg-white dark:text-slate-900 shadow-sm">
+          Tất cả
+        </button>
+        <button data-filter="paid" class="filter-chip px-4 py-1.5 rounded-full text-sm font-semibold transition active:scale-95 bg-white/70 dark:bg-white/10 text-slate-600 dark:text-slate-300 border border-black/5 dark:border-white/10 hover:bg-white dark:hover:bg-white/15">
+          Có phí
+        </button>
+        <button data-filter="free" class="filter-chip px-4 py-1.5 rounded-full text-sm font-semibold transition active:scale-95 bg-white/70 dark:bg-white/10 text-slate-600 dark:text-slate-300 border border-black/5 dark:border-white/10 hover:bg-white dark:hover:bg-white/15">
+          Miễn phí
+        </button>
+      </div>
+    </section>
+
+    <!-- Documents Grid -->
+    <section id="docsGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-7"></section>
+
+    <!-- Empty State -->
+    <div id="emptyState" class="hidden text-center py-20 apple-card max-w-lg mx-auto px-6">
+      <div class="w-16 h-16 rounded-2xl bg-slate-100 dark:bg-white/10 mx-auto flex items-center justify-center text-slate-400 mb-4">
+        <i data-lucide="search-x" class="w-8 h-8"></i>
+      </div>
+      <h3 class="text-lg font-bold text-slate-900 dark:text-white">Không tìm thấy tài liệu</h3>
+      <p class="text-sm text-slate-500 dark:text-slate-400 mt-1">Thử tìm với từ khóa khác hoặc chọn bộ lọc Tất cả.</p>
+      <button id="resetAllBtn" class="mt-5 px-5 py-2 rounded-full bg-appleBlue text-white text-sm font-semibold hover:opacity-90 transition active:scale-95">
+        Xem lại tất cả
+      </button>
     </div>
 
-    <div class="grid">
-      <section class="panel">
-        <div class="panel-head">
-          <span>Danh sách tài liệu</span>
-          <span id="countLabel" style="color:var(--muted);font-weight:500;font-size:0.82rem;"></span>
+  </main>
+
+  <!-- Document Detail Modal (iOS Sheet / macOS Modal) -->
+  <div id="detailModal" class="modal-backdrop fixed inset-0 z-50 bg-slate-900/40 dark:bg-black/60 flex items-end sm:items-center justify-center p-0 sm:p-4">
+    <div class="modal-sheet bg-white/95 dark:bg-[#1c1c1e]/95 backdrop-blur-2xl w-full sm:max-w-3xl max-h-[92vh] sm:rounded-[28px] rounded-t-[28px] shadow-2xl border border-white/60 dark:border-white/10 flex flex-col overflow-hidden">
+      <!-- Modal Header -->
+      <div class="px-5 sm:px-7 py-4 border-b border-black/5 dark:border-white/10 flex items-center justify-between gap-4 shrink-0">
+        <div class="flex items-center gap-2.5 min-w-0">
+          <span id="modalCodeBadge" class="px-2.5 py-1 rounded-full bg-slate-100 dark:bg-white/10 text-xs font-bold tracking-wide text-slate-700 dark:text-slate-200 shrink-0">
+            HH03
+          </span>
+          <span id="modalTypeBadge" class="px-2.5 py-1 rounded-full text-xs font-semibold shrink-0">
+            Có phí
+          </span>
         </div>
-        <div class="stack" id="docList"></div>
-      </section>
+        <button id="closeDetailModal" class="w-8 h-8 rounded-full bg-slate-100 dark:bg-white/10 hover:bg-slate-200 dark:hover:bg-white/20 flex items-center justify-center text-slate-500 dark:text-slate-300 transition active:scale-90 shrink-0">
+          <i data-lucide="x" class="w-4 h-4"></i>
+        </button>
+      </div>
 
-      <div class="right-col">
-        <section class="panel">
-          <div class="panel-head">
-            <span id="viewTitle">Trang đầu xem thử</span>
-            <div style="display:flex;gap:8px;align-items:center;">
-              <span id="dPrice" class="chip"></span>
-              <button class="btn sm" id="toggleMode" type="button">Đổi góc nhìn</button>
-            </div>
-          </div>
-
-          <div class="preview-frame" id="previewStage"></div>
-
-          <div class="buy-box">
-            <div class="kv">
-              <div>
-                <small>Sản phẩm đang chọn</small>
-                <strong id="dName"></strong>
-              </div>
-            </div>
-            <div class="kv">
-              <div>
-                <small>Nội dung chuyển khoản</small>
-                <strong id="dMemo"></strong>
-              </div>
-              <button class="btn sm cyan" id="copyMemo" type="button">Copy</button>
-            </div>
-            <div class="kv">
-              <div>
-                <small>STK &amp; Ngân hàng</small>
-                <strong id="dBank"></strong>
-              </div>
-              <button class="btn sm cyan" id="copyStk" type="button">Copy STK</button>
-            </div>
-            <div class="kv">
-              <div>
-                <small>Zalo nhận bill</small>
-                <strong id="dZalo"></strong>
-              </div>
-              <button class="btn sm" id="copyZalo" type="button">Copy Zalo</button>
-            </div>
-
-            <ol class="steps">
-              <li>Chuyển khoản đúng số tiền và <strong>nội dung CK</strong> ở trên (file 0đ có thể bỏ qua CK).</li>
-              <li>Nhắn Zalo <strong>0394106561</strong> và <strong>gửi bill</strong> kèm tên tài liệu.</li>
-              <li>Sau khi xác nhận bill, <strong>tôi sẽ gửi file riêng</strong> cho bạn qua Zalo.</li>
-            </ol>
-          </div>
-        </section>
-
-        <section class="panel">
-          <div class="panel-head"><span>Trợ lý ảo hỗ trợ</span></div>
-          <div class="quick-prompts" id="quickPrompts">
-            <button type="button" class="q-chip" data-q="STK BVBank là gì?">STK BVBank</button>
-            <button type="button" class="q-chip" data-q="Cách nhận file qua Zalo?">Cách nhận file</button>
-            <button type="button" class="q-chip" data-q="File nào miễn phí?">File 0đ</button>
-            <button type="button" class="q-chip" data-q="Lưu ý file Hóa 8?">Lưu ý Hóa 8</button>
-          </div>
-          <div class="chat-stream" id="chatStream">
-            <div class="bubble ai">Nhấn một tài liệu để xem trang đầu, rồi hỏi mình về nội dung CK, bill Zalo hoặc ghi chú từng file.</div>
-          </div>
-          <form class="chat-row" id="chatForm">
-            <input id="chatInp" class="input" type="text" placeholder="Nhập câu hỏi..." required />
-            <button class="btn cyan" type="submit">Gửi</button>
-          </form>
-        </section>
+      <!-- Modal Scrollable Body -->
+      <div id="modalBody" class="overflow-y-auto px-5 sm:px-7 py-6 space-y-6">
+        <!-- Dynamically populated by JS -->
       </div>
     </div>
   </div>
 
-  <dialog class="dlg" id="cfgDlg">
-    <form id="cfgForm" style="display:grid;gap:12px;">
-      <div style="display:flex;justify-content:space-between;align-items:center;">
-        <strong>Cài đặt STK &amp; Zalo</strong>
-        <button type="button" class="btn sm" id="closeCfg">Đóng</button>
-      </div>
-      <input class="input" name="bankName" placeholder="Ngân hàng" required />
-      <input class="input" name="accountNo" placeholder="Số tài khoản" required />
-      <input class="input" name="zalo" placeholder="Số Zalo" required />
-      <div style="display:flex;justify-content:flex-end;gap:8px;">
-        <button type="button" class="btn sm" id="resetCfg">Mặc định</button>
-        <button type="submit" class="btn sm cyan">Lưu</button>
-      </div>
-    </form>
-  </dialog>
-
-  <div class="toast" id="toast"></div>
+  <!-- Footer (Minimalist Apple style — NO total price anywhere) -->
+  <footer class="max-w-6xl mx-auto px-4 sm:px-6 pb-10 text-center text-xs sm:text-sm text-slate-500 dark:text-slate-400">
+    <p><strong class="text-slate-700 dark:text-slate-200">WonO</strong> • Hỗ trợ nhận file qua Zalo <a href="https://zalo.me/0394106561" target="_blank" rel="noopener noreferrer" class="font-semibold text-appleBlue hover:underline">0394106561</a></p>
+  </footer>
 
   <script>
-    const DEFAULT_CFG = {
-      bankName: "BVBank - Ngân hàng TMCP Bản Việt",
-      accountNo: "99ZP26236M69873057",
-      zalo: "0394106561"
+    // =========================================================================
+    // CẤU HÌNH THÔNG TIN CHỦ SHOP & DANH SÁCH TÀI LIỆU (DỄ CHỈNH SỬA TẠI ĐÂY)
+    // =========================================================================
+    const SHOP_CONFIG = {
+      brandName: "WonO",
+      bankName: "BVBank – Ngân hàng TMCP Bản Việt",
+      accountNumber: "99ZP26236M69873057",
+      zaloNumber: "0394106561",
+      zaloUrl: "https://zalo.me/0394106561"
     };
-    const KEY = "wono_preview_cfg_v1";
-    let cfg = JSON.parse(localStorage.getItem(KEY) || "null") || { ...DEFAULT_CFG };
 
-    // Có thể gắn previewUrl (ảnh PNG/JPG trang 1 hoặc PDF#page=1) nếu bạn muốn nhúng file thật
-    const DOCS = [
+    // Danh sách 3 tài liệu Hóa học 8 (hỗ trợ isFree: true / false)
+    const DOCUMENTS = [
       {
-        code: "TL TOAN7",
-        name: "Đề kiểm tra học kì I Toán 7 (Trường THCS Dương Bá Trạc, 2026–2027)",
-        note: "Free",
-        price: 0,
-        previewUrl: "",
-        excerpt: "Phần I. Trắc nghiệm khách quan — Câu 1: Cho biểu thức đại số... • Thời gian làm bài: 90 phút."
-      },
-      {
-        code: "TL HOA8_400",
-        name: "400 bài tập Hóa học 8 (Ngô Ngọc An)",
-        note: "Bản scan chương trình cũ",
-        price: 12000,
-        previewUrl: "",
-        excerpt: "Chương 1: Chất – Nguyên tử – Phân tử. Bài 1: Lập công thức hóa học và tính khối lượng mol."
-      },
-      {
-        code: "TL HOA8_NC",
-        name: "Bài tập nâng cao Hóa học 8 (Nguyễn Xuân Trường)",
-        note: "Bản scan chương trình cũ, thiếu trang cuối",
+        code: "HH03",
+        title: "Tài liệu / Chuyên đề môn Hóa học 8 (Số 3)",
+        author: "Biên soạn chuyên đề",
+        publisher: "Tài liệu đính kèm số 3",
         price: 14000,
-        previewUrl: "",
-        excerpt: "Tuyển tập bài tập nâng cao & bồi dưỡng HSG. Lưu ý: bản scan bị mất trang ở phần cuối."
+        isFree: false,
+        driveLink: "",
+        gradient: "from-sky-600 to-teal-500",
+        icon: "flask-conical",
+        previewPages: [
+          {
+            label: "Trang 1",
+            imageUrl: "",
+            heading: "CHUYÊN ĐỀ 3: MOL & TÍNH TOÁN HÓA HỌC",
+            sub: "Tổng hợp công thức trọng tâm lớp 8",
+            lines: [
+              "• Số mol: n = m / M  (với chất khí ở đktc: n = V / 22,4)",
+              "• Tỉ khối của chất khí: dA/B = MA / MB",
+              "• Thể tích hỗn hợp khí và khối lượng mol trung bình.",
+              "Bài tập mẫu: Tính số mol phân tử có trong 16g khí O₂ và 4,48 lít khí CO₂ (đktc)."
+            ]
+          },
+          {
+            label: "Trang 2",
+            imageUrl: "",
+            heading: "BÀI TẬP PHÂN DẠNG CÓ LỜI GIẢI",
+            sub: "Chuyên đề môn Hóa học 8 – Số 3",
+            lines: [
+              "Dạng 1: Chuyển đổi giữa khối lượng, thể tích và lượng chất.",
+              "Dạng 2: Tìm công thức hóa học của hợp chất dựa vào % khối lượng các nguyên tố.",
+              "Dạng 3: Tính theo phương trình hóa học khi có chất dư."
+            ]
+          }
+        ]
+      },
+      {
+        code: "HH04",
+        title: "Tài liệu / Chuyên đề môn Hóa học 8 (Số 4)",
+        author: "Biên soạn chuyên đề",
+        publisher: "Tài liệu đính kèm số 4",
+        price: 15000,
+        isFree: false,
+        driveLink: "",
+        gradient: "from-cyan-600 to-emerald-500",
+        icon: "test-tubes",
+        previewPages: [
+          {
+            label: "Trang 1",
+            imageUrl: "",
+            heading: "CHUYÊN ĐỀ 4: OXI – KHÔNG KHÍ – HIĐRO",
+            sub: "Lý thuyết & bài tập trắc nghiệm - tự luận",
+            lines: [
+              "1. Tính chất hóa học của Oxi: Tác dụng với phi kim (S, P, C), kim loại (Fe, Cu) và hợp chất (CH₄).",
+              "2. Phân loại phản ứng hóa hợp và phản ứng phân hủy.",
+              "3. Ứng dụng của khí Oxi trong đời sống và sản xuất."
+            ]
+          },
+          {
+            label: "Trang 2",
+            imageUrl: "",
+            heading: "BÀI TẬP TỔNG HỢP NÂNG CAO",
+            sub: "Chuyên đề môn Hóa học 8 – Số 4",
+            lines: [
+              "Câu 1: Điều chế khí Oxi trong phòng thí nghiệm từ KMnO₄ và KClO₃.",
+              "Câu 2: Phân biệt oxit axit và oxit bazơ, gọi tên chính xác theo quy tắc SGK.",
+              "Câu 3: Bài toán hiệu suất phản ứng nhiệt phân."
+            ]
+          }
+        ]
+      },
+      {
+        code: "HH05",
+        title: "Tài liệu / Chuyên đề môn Hóa học 8 (Số 5)",
+        author: "Biên soạn chuyên đề",
+        publisher: "Tài liệu đính kèm số 5",
+        price: 6000,
+        isFree: false,
+        driveLink: "",
+        gradient: "from-emerald-600 to-teal-500",
+        icon: "file-text",
+        previewPages: [
+          {
+            label: "Trang 1",
+            imageUrl: "",
+            heading: "CHUYÊN ĐỀ 5: DUNG DỊCH & NỒNG ĐỘ",
+            sub: "Tài liệu ôn tập nhanh Hóa học 8",
+            lines: [
+              "• Nồng độ phần trăm: C% = (mct / mdd) × 100%",
+              "• Nồng độ mol: CM = n / V",
+              "• Mối liên hệ giữa C%, CM và khối lượng riêng D của dung dịch."
+            ]
+          },
+          {
+            label: "Trang 2",
+            imageUrl: "",
+            heading: "VÍ DỤ MINH HỌA & ĐÁP ÁN",
+            sub: "Chuyên đề môn Hóa học 8 – Số 5",
+            lines: [
+              "Ví dụ: Hòa tan 20g NaCl vào 80g nước. Tính nồng độ phần trăm của dung dịch thu được.",
+              "Giải: mdd = 20 + 80 = 100g ⇒ C% = (20 / 100) × 100% = 20%."
+            ]
+          }
+        ]
       }
     ];
 
-    let activeCode = DOCS[0].code;
-    let showCoverSummary = false;
-    const fmt = (n) => n.toLocaleString("vi-VN") + "đ";
+    // =========================================================================
+    // STATE & DOM ELEMENTS
+    // =========================================================================
+    let searchQuery = "";
+    let currentFilter = "all"; // all | paid | free
+    let dynamicIslandTimer = null;
 
-    const toast = document.getElementById("toast");
-    const notify = (msg) => {
-      toast.textContent = msg;
-      toast.classList.add("on");
-      clearTimeout(notify._t);
-      notify._t = setTimeout(() => toast.classList.remove("on"), 1700);
-    };
+    const docsGrid = document.getElementById("docsGrid");
+    const emptyState = document.getElementById("emptyState");
+    const searchInput = document.getElementById("searchInput");
+    const clearSearchBtn = document.getElementById("clearSearchBtn");
+    const resetAllBtn = document.getElementById("resetAllBtn");
+    const filterChips = document.querySelectorAll(".filter-chip");
+    const themeToggle = document.getElementById("themeToggle");
+    const themeIcon = document.getElementById("themeIcon");
 
-    const copy = async (txt, label, btn) => {
-      try { await navigator.clipboard.writeText(txt); } catch {}
-      notify(`Đã copy ${label}`);
-      if (btn) {
-        const old = btn.textContent;
-        btn.classList.add("copied");
-        btn.textContent = "Đã copy";
-        setTimeout(() => { btn.classList.remove("copied"); btn.textContent = old; }, 1200);
+    const detailModal = document.getElementById("detailModal");
+    const modalCodeBadge = document.getElementById("modalCodeBadge");
+    const modalTypeBadge = document.getElementById("modalTypeBadge");
+    const modalBody = document.getElementById("modalBody");
+    const closeDetailModal = document.getElementById("closeDetailModal");
+
+    // Format VND
+    function formatPrice(value) {
+      return Number(value || 0).toLocaleString("vi-VN") + "đ";
+    }
+
+    // Show Dynamic Island Toast
+    function showDynamicIsland(message) {
+      const el = document.getElementById("dynamicIsland");
+      document.getElementById("dynamicIslandText").textContent = `${SHOP_CONFIG.brandName} • ${message}`;
+      el.classList.add("show");
+      clearTimeout(dynamicIslandTimer);
+      dynamicIslandTimer = setTimeout(() => {
+        el.classList.remove("show");
+      }, 2400);
+    }
+
+    // Safe Clipboard Copy (works inside iframes)
+    function copyText(text, successMsg) {
+      const ta = document.createElement("textarea");
+      ta.value = text;
+      ta.style.position = "fixed";
+      ta.style.opacity = "0";
+      document.body.appendChild(ta);
+      ta.select();
+      try {
+        document.execCommand("copy");
+        showDynamicIsland(successMsg || `Đã sao chép: ${text}`);
+      } catch (e) {
+        showDynamicIsland("Không thể sao chép tự động");
       }
-    };
+      document.body.removeChild(ta);
+    }
 
-    function renderPreview(doc) {
-      const stage = document.getElementById("previewStage");
-      document.getElementById("viewTitle").textContent = showCoverSummary
-        ? "Tóm tắt trang bìa"
-        : "Trang đầu xem thử (Trang 1)";
+    // Toggle Dark / Light Mode
+    function setDarkMode(isDark) {
+      const html = document.documentElement;
+      if (isDark) {
+        html.classList.add("dark");
+        themeIcon.setAttribute("data-lucide", "moon");
+        themeIcon.classList.remove("text-amber-500");
+        themeIcon.classList.add("text-sky-400");
+      } else {
+        html.classList.remove("dark");
+        themeIcon.setAttribute("data-lucide", "sun");
+        themeIcon.classList.remove("text-sky-400");
+        themeIcon.classList.add("text-amber-500");
+      }
+      lucide.createIcons();
+    }
 
-      if (doc.previewUrl && !showCoverSummary) {
-        const isImg = /\.(png|jpe?g|webp)(\?|$)/i.test(doc.previewUrl);
-        stage.innerHTML = isImg
-          ? `<img class="sheet-img" src="${doc.previewUrl}" alt="Trang 1 - ${doc.name}" />`
-          : `<iframe class="sheet-media" src="${doc.previewUrl}" title="Trang 1 - ${doc.name}"></iframe>`;
+    themeToggle.addEventListener("click", () => {
+      setDarkMode(!document.documentElement.classList.contains("dark"));
+    });
+
+    // Render Document Cards
+    function renderDocs() {
+      const q = searchQuery.trim().toLowerCase();
+      const filtered = DOCUMENTS.filter((doc) => {
+        if (currentFilter === "paid" && doc.isFree) return false;
+        if (currentFilter === "free" && !doc.isFree) return false;
+        if (!q) return true;
+        return (
+          doc.title.toLowerCase().includes(q) ||
+          doc.code.toLowerCase().includes(q) ||
+          (doc.author || "").toLowerCase().includes(q) ||
+          (doc.publisher || "").toLowerCase().includes(q)
+        );
+      });
+
+      if (filtered.length === 0) {
+        docsGrid.innerHTML = "";
+        emptyState.classList.remove("hidden");
+        lucide.createIcons();
         return;
       }
 
-      stage.innerHTML = `
-        <div class="sheet">
-          <div class="sheet-watermark">XEM THỬ</div>
-          <span class="sheet-badge">Trang 1 • ${doc.note}</span>
-          <h3>${doc.name}</h3>
-          <div class="s-meta">${doc.excerpt}</div>
-          <div class="lines">
-            <div class="line"></div>
-            <div class="line"></div>
-            <div class="line short"></div>
-            <div class="line"></div>
-            <div class="line short"></div>
+      emptyState.classList.add("hidden");
+      docsGrid.innerHTML = filtered
+        .map(
+          (doc, idx) => `
+        <article
+          onclick="openDocumentModal('${doc.code}')"
+          class="apple-card card-animate p-5 sm:p-6 cursor-pointer flex flex-col justify-between h-full group"
+          style="animation-delay: ${idx * 45}ms"
+        >
+          <div>
+            <!-- Top Row: Icon + Code + Badge -->
+            <div class="flex items-start justify-between gap-3 mb-5">
+              <div class="w-12 h-12 rounded-2xl bg-gradient-to-br ${doc.gradient || 'from-blue-600 to-cyan-500'} text-white flex items-center justify-center shadow-md shrink-0">
+                <i data-lucide="${doc.icon || 'file-text'}" class="w-6 h-6"></i>
+              </div>
+              <div class="flex flex-col items-end gap-1.5">
+                <span class="px-2.5 py-0.5 rounded-full bg-slate-900/5 dark:bg-white/10 text-[11px] font-bold tracking-wider text-slate-600 dark:text-slate-300">
+                  ${doc.code}
+                </span>
+                ${
+                  doc.isFree
+                    ? `<span class="px-2.5 py-0.5 rounded-full bg-appleGreen/15 text-emerald-700 dark:text-emerald-400 text-[11px] font-semibold">Miễn phí</span>`
+                    : `<span class="px-2.5 py-0.5 rounded-full bg-appleBlue/12 text-appleBlue dark:text-sky-400 text-[11px] font-semibold">Có phí</span>`
+                }
+              </div>
+            </div>
+
+            <!-- Title & Author -->
+            <h2 class="text-lg font-bold text-slate-900 dark:text-white leading-snug group-hover:text-appleBlue dark:group-hover:text-sky-400 transition">
+              ${doc.title}
+            </h2>
+            <div class="mt-2 space-y-1 text-sm text-slate-500 dark:text-slate-400">
+              ${doc.author ? `<p>${doc.author}</p>` : ""}
+              ${doc.publisher ? `<p class="text-xs text-slate-400 dark:text-slate-500">${doc.publisher}</p>` : ""}
+            </div>
+          </div>
+
+          <!-- Bottom Row: Price & CTA -->
+          <div class="mt-6 pt-4 border-t border-black/5 dark:border-white/10 flex items-center justify-between gap-3">
+            <div>
+              ${
+                doc.isFree
+                  ? `<span class="text-xl font-extrabold text-emerald-600 dark:text-emerald-400">Miễn phí</span>`
+                  : `<span class="text-xl font-extrabold text-slate-900 dark:text-white">${formatPrice(doc.price)}</span>`
+              }
+            </div>
+            <span class="inline-flex items-center gap-1 px-3.5 py-1.5 rounded-full bg-slate-900/5 dark:bg-white/10 group-hover:bg-appleBlue group-hover:text-white text-xs font-semibold text-slate-700 dark:text-slate-200 transition">
+              ${doc.isFree ? "Nhận tài liệu" : "Xem & Mua"}
+              <i data-lucide="chevron-right" class="w-3.5 h-3.5"></i>
+            </span>
+          </div>
+        </article>
+      `
+        )
+        .join("");
+
+      lucide.createIcons();
+    }
+
+    // Build A4 Preview Page HTML
+    function buildPreviewPage(page, idx) {
+      if (page.imageUrl) {
+        return `
+          <div class="a4-paper bg-white rounded-2xl overflow-hidden border border-black/10 relative cursor-zoom-in" onclick="this.classList.toggle('zoomed')">
+            <span class="absolute top-2.5 left-2.5 z-10 px-2.5 py-0.5 rounded-full bg-black/65 text-white text-[11px] font-semibold backdrop-blur">
+              ${page.label || `Trang ${idx + 1}`}
+            </span>
+            <img src="${page.imageUrl}" alt="${page.label}" class="w-full h-full object-cover" onerror="this.style.display='none'" />
+          </div>
+        `;
+      }
+
+      return `
+        <div class="a4-paper bg-white text-slate-800 rounded-2xl border border-slate-200 p-5 sm:p-6 flex flex-col justify-between relative cursor-zoom-in select-none" onclick="this.classList.toggle('zoomed')">
+          <div>
+            <div class="flex items-center justify-between border-b border-slate-200 pb-2.5 mb-3.5">
+              <span class="px-2 py-0.5 rounded-md bg-slate-900 text-white text-[10px] font-bold tracking-wide uppercase">
+                ${page.label || `Trang ${idx + 1}`}
+              </span>
+              <span class="text-[10px] text-slate-400 font-medium">Bản xem trước</span>
+            </div>
+            <h4 class="text-xs sm:text-sm font-extrabold text-slate-900 leading-snug">
+              ${page.heading}
+            </h4>
+            <p class="text-[11px] text-appleBlue font-medium mt-0.5 mb-3">
+              ${page.sub}
+            </p>
+            <div class="space-y-2 text-[11px] leading-relaxed text-slate-600">
+              ${(page.lines || []).map((line) => `<p>${line}</p>`).join("")}
+            </div>
+          </div>
+
+          <div class="pt-3 border-t border-dashed border-slate-200 flex items-center justify-between text-[10px] text-slate-400">
+            <span>Nhấn để phóng to nhẹ</span>
+            <i data-lucide="zoom-in" class="w-3.5 h-3.5"></i>
           </div>
         </div>
       `;
     }
 
-    function renderDetail() {
-      const doc = DOCS.find((d) => d.code === activeCode) || DOCS[0];
-      const memo = doc.price === 0 ? `${doc.code} FREE` : `${doc.code} ${doc.price}`;
+    // Open Detail Modal
+    window.openDocumentModal = function (code) {
+      const doc = DOCUMENTS.find((d) => d.code === code);
+      if (!doc) return;
 
-      renderPreview(doc);
+      modalCodeBadge.textContent = doc.code;
+      if (doc.isFree) {
+        modalTypeBadge.textContent = "Miễn phí";
+        modalTypeBadge.className = "px-2.5 py-1 rounded-full bg-appleGreen/15 text-emerald-700 dark:text-emerald-400 text-xs font-semibold shrink-0";
+      } else {
+        modalTypeBadge.textContent = `Có phí • ${formatPrice(doc.price)}`;
+        modalTypeBadge.className = "px-2.5 py-1 rounded-full bg-appleBlue/15 text-appleBlue dark:text-sky-400 text-xs font-semibold shrink-0";
+      }
 
-      document.getElementById("dName").textContent = doc.name;
-      document.getElementById("dMemo").textContent = memo;
-      document.getElementById("dBank").textContent = `${cfg.accountNo} • ${cfg.bankName}`;
-      document.getElementById("dZalo").textContent = cfg.zalo;
+      if (doc.isFree) {
+        // FREE DOCUMENT VIEW
+        const safeLink = doc.driveLink && doc.driveLink.trim() ? doc.driveLink.trim() : "#";
+        modalBody.innerHTML = `
+          <div class="text-center py-4 sm:py-6 space-y-4">
+            <div class="w-16 h-16 mx-auto rounded-3xl bg-appleGreen/15 text-emerald-600 dark:text-emerald-400 flex items-center justify-center">
+              <i data-lucide="gift" class="w-8 h-8"></i>
+            </div>
+            <div>
+              <h2 class="text-2xl font-extrabold text-slate-900 dark:text-white leading-tight">${doc.title}</h2>
+              <p class="text-sm text-slate-500 dark:text-slate-400 mt-1.5">${[doc.author, doc.publisher].filter(Boolean).join(" • ")}</p>
+            </div>
+            <div class="inline-flex items-center gap-1.5 px-4 py-1.5 rounded-full bg-appleGreen/15 text-emerald-700 dark:text-emerald-400 text-sm font-bold">
+              <i data-lucide="check-circle-2" class="w-4 h-4"></i>
+              Tài liệu miễn phí 100%
+            </div>
 
-      const dp = document.getElementById("dPrice");
-      dp.textContent = fmt(doc.price);
-      dp.className = `chip ${doc.price === 0 ? "free" : ""}`;
-
-      document.getElementById("copyMemo").onclick = (e) => copy(memo, "nội dung CK", e.currentTarget);
-      document.getElementById("copyStk").onclick = (e) => copy(cfg.accountNo, "STK", e.currentTarget);
-      document.getElementById("copyZalo").onclick = (e) => copy(cfg.zalo, "Zalo", e.currentTarget);
-      document.getElementById("btnZaloTop").href = `https://zalo.me/${cfg.zalo.replace(/\D/g, "")}`;
-    }
-
-    function renderList() {
-      const q = document.getElementById("q").value.trim().toLowerCase();
-      const mode = document.getElementById("mode").value;
-      const list = DOCS.filter((d) => {
-        const okQ = !q || d.name.toLowerCase().includes(q) || d.note.toLowerCase().includes(q);
-        const okM = mode === "all" || (mode === "free" ? d.price === 0 : d.price > 0);
-        return okQ && okM;
-      });
-
-      document.getElementById("countLabel").textContent = `${list.length} mục`;
-      const el = document.getElementById("docList");
-      el.innerHTML = list.map((d, i) => `
-        <button type="button" class="doc-card ${d.code === activeCode ? "selected" : ""}" data-code="${d.code}">
-          <div class="doc-top">
-            <div class="doc-name">${d.name}</div>
-            <span class="chip ${d.price === 0 ? "free" : ""}">${fmt(d.price)}</span>
+            <div class="pt-4 max-w-md mx-auto space-y-3">
+              ${
+                safeLink !== "#"
+                  ? `<a href="${safeLink}" target="_blank" rel="noopener noreferrer" class="w-full inline-flex items-center justify-center gap-2 py-3.5 px-6 rounded-2xl bg-appleBlue hover:bg-blue-600 text-white font-semibold shadow-lg shadow-blue-500/25 transition active:scale-95">
+                      <i data-lucide="external-link" class="w-5 h-5"></i>
+                      Tải / Mở Google Drive
+                    </a>
+                    <button onclick="copyText('${safeLink}', 'Đã sao chép link Google Drive!')" class="w-full inline-flex items-center justify-center gap-2 py-3 px-6 rounded-2xl bg-slate-100 dark:bg-white/10 hover:bg-slate-200 dark:hover:bg-white/15 text-slate-700 dark:text-slate-200 font-semibold text-sm transition active:scale-95">
+                      <i data-lucide="copy" class="w-4 h-4"></i>
+                      Sao chép đường link Drive
+                    </button>`
+                  : `<div class="p-4 rounded-2xl bg-amber-50 dark:bg-amber-500/10 border border-amber-200 dark:border-amber-500/20 text-amber-800 dark:text-amber-300 text-sm">
+                      Link Google Drive cho tài liệu này đang được cập nhật.
+                    </div>`
+              }
+            </div>
           </div>
-          <div class="doc-note">${d.note}</div>
-          <div class="doc-foot"><span>Xem trang đầu &amp; mua</span><span>Phím ${i + 1}</span></div>
-        </button>
-      `).join("") || `<div class="doc-note">Không tìm thấy tài liệu phù hợp.</div>`;
+        `;
+      } else {
+        // PAID DOCUMENT VIEW (2 Preview Pages + Apple Wallet Payment Card + 2 Steps)
+        const transferNote = `${doc.code} 09xxxxxxxx`;
+        const pages = doc.previewPages && doc.previewPages.length
+          ? doc.previewPages
+          : [
+              { label: "Trang 1", heading: doc.title, sub: "Bản xem trước mẫu", lines: ["Nội dung xem trước đang được cập nhật."] },
+              { label: "Trang 2", heading: doc.title, sub: "Bản xem trước mẫu", lines: ["Bạn có thể chèn ảnh chụp thật vào trường previewPages."] }
+            ];
 
-      el.querySelectorAll(".doc-card").forEach((card) => {
-        card.addEventListener("mousemove", (e) => {
-          const r = card.getBoundingClientRect();
-          card.style.setProperty("--mx", `${e.clientX - r.left}px`);
-          card.style.setProperty("--my", `${e.clientY - r.top}px`);
+        modalBody.innerHTML = `
+          <!-- Header info -->
+          <div>
+            <h2 class="text-xl sm:text-2xl font-extrabold text-slate-900 dark:text-white leading-tight">${doc.title}</h2>
+            <p class="text-sm text-slate-500 dark:text-slate-400 mt-1">${[doc.author, doc.publisher].filter(Boolean).join(" • ")}</p>
+          </div>
+
+          <!-- 2 A4 Preview Pages -->
+          <div>
+            <div class="flex items-center justify-between mb-3">
+              <h3 class="text-sm font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 flex items-center gap-1.5">
+                <i data-lucide="eye" class="w-4 h-4 text-appleBlue"></i>
+                Xem trước 2 trang tài liệu
+              </h3>
+              <span class="text-xs text-slate-400">Cuộn xuống để mua ↓</span>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              ${pages.slice(0, 2).map((p, i) => buildPreviewPage(p, i)).join("")}
+            </div>
+          </div>
+
+          <!-- Apple Wallet / Apple Card Payment Section -->
+          <div class="pt-2">
+            <h3 class="text-sm font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-3 flex items-center gap-1.5">
+              <i data-lucide="credit-card" class="w-4 h-4 text-appleBlue"></i>
+              Thông tin thanh toán
+            </h3>
+            <div class="apple-wallet-card rounded-[24px] p-6 text-white shadow-xl">
+              <div class="relative z-10 flex flex-col gap-5">
+                <div class="flex items-start justify-between gap-4">
+                  <div>
+                    <p class="text-[11px] uppercase tracking-widest text-white/60 font-semibold">Ngân hàng thụ hưởng</p>
+                    <p class="text-base sm:text-lg font-bold mt-0.5">${SHOP_CONFIG.bankName}</p>
+                  </div>
+                  <div class="w-10 h-10 rounded-xl bg-white/15 backdrop-blur flex items-center justify-center border border-white/20 shrink-0">
+                    <i data-lucide="landmark" class="w-5 h-5 text-white"></i>
+                  </div>
+                </div>
+
+                <div>
+                  <p class="text-[11px] uppercase tracking-widest text-white/60 font-semibold">Số tài khoản</p>
+                  <div class="flex flex-wrap items-center justify-between gap-3 mt-1">
+                    <span class="font-mono text-lg sm:text-2xl font-bold tracking-wider break-all">${SHOP_CONFIG.accountNumber}</span>
+                    <button
+                      onclick="copyText('${SHOP_CONFIG.accountNumber}', 'Đã sao chép STK BVBank!')"
+                      class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full bg-white text-slate-900 hover:bg-slate-100 text-xs font-bold shadow transition active:scale-95 shrink-0"
+                    >
+                      <i data-lucide="copy" class="w-3.5 h-3.5"></i>
+                      Sao chép STK
+                    </button>
+                  </div>
+                </div>
+
+                <div class="pt-4 border-t border-white/15 flex items-center justify-between gap-3">
+                  <div>
+                    <p class="text-[11px] uppercase tracking-widest text-white/60 font-semibold">Số tiền cần chuyển</p>
+                    <p class="text-2xl font-extrabold text-emerald-400 mt-0.5">${formatPrice(doc.price)}</p>
+                  </div>
+                  <span class="px-3 py-1 rounded-full bg-white/10 border border-white/15 text-xs font-semibold">
+                    Mã: ${doc.code}
+                  </span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- 2 Steps to Receive Document -->
+          <div class="space-y-3 pb-2">
+            <h3 class="text-sm font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 flex items-center gap-1.5">
+              <i data-lucide="list-checks" class="w-4 h-4 text-appleBlue"></i>
+              Các bước nhận tài liệu
+            </h3>
+
+            <!-- Step 1 -->
+            <div class="p-4 rounded-2xl bg-slate-100/80 dark:bg-white/5 border border-black/5 dark:border-white/10">
+              <div class="flex items-start gap-3">
+                <span class="w-7 h-7 rounded-full bg-appleBlue text-white text-xs font-bold flex items-center justify-center shrink-0 mt-0.5">1</span>
+                <div class="flex-1 min-w-0">
+                  <p class="font-bold text-sm text-slate-900 dark:text-white">Chuyển khoản đúng nội dung</p>
+                  <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-400 mt-0.5">
+                    Cú pháp: <strong class="text-slate-900 dark:text-white">Mã số tài liệu + SĐT Zalo</strong>
+                  </p>
+                  <div class="mt-2.5 flex flex-wrap items-center justify-between gap-2 px-3 py-2 rounded-xl bg-white dark:bg-[#2c2c2e] border border-black/5 dark:border-white/10">
+                    <span class="font-mono text-xs sm:text-sm font-semibold text-appleBlue dark:text-sky-400">
+                      ${transferNote}
+                    </span>
+                    <button
+                      onclick="copyText('${transferNote}', 'Đã sao chép nội dung CK mẫu!')"
+                      class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-white/10 hover:bg-slate-200 dark:hover:bg-white/20 text-xs font-semibold transition active:scale-95"
+                    >
+                      <i data-lucide="copy" class="w-3 h-3"></i>
+                      Copy nội dung CK
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Step 2 -->
+            <div class="p-4 rounded-2xl bg-slate-100/80 dark:bg-white/5 border border-black/5 dark:border-white/10">
+              <div class="flex items-start gap-3">
+                <span class="w-7 h-7 rounded-full bg-appleGreen text-white text-xs font-bold flex items-center justify-center shrink-0 mt-0.5">2</span>
+                <div class="flex-1 min-w-0">
+                  <p class="font-bold text-sm text-slate-900 dark:text-white">Gửi bill chuyển khoản qua Zalo</p>
+                  <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-400 mt-0.5">
+                    Gửi ảnh bill qua Zalo <strong class="font-mono text-slate-900 dark:text-white">${SHOP_CONFIG.zaloNumber}</strong> để mình gửi file tài liệu riêng cho bạn.
+                  </p>
+                  <div class="mt-3 flex flex-wrap items-center gap-2.5">
+                    <button
+                      onclick="copyText('${SHOP_CONFIG.zaloNumber}', 'Đã sao chép SĐT Zalo!')"
+                      class="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-white dark:bg-[#2c2c2e] border border-black/10 dark:border-white/10 hover:bg-slate-50 dark:hover:bg-white/10 text-xs sm:text-sm font-semibold transition active:scale-95"
+                    >
+                      <i data-lucide="copy" class="w-3.5 h-3.5"></i>
+                      Sao chép SĐT Zalo
+                    </button>
+                    <a
+                      href="${SHOP_CONFIG.zaloUrl}"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      class="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-appleBlue hover:bg-blue-600 text-white text-xs sm:text-sm font-semibold shadow-sm transition active:scale-95"
+                    >
+                      <i data-lucide="message-circle" class="w-4 h-4"></i>
+                      Mở Zalo ngay
+                    </a>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        `;
+      }
+
+      detailModal.classList.add("open");
+      document.body.style.overflow = "hidden";
+      lucide.createIcons();
+    };
+
+    function hideDetailModal() {
+      detailModal.classList.remove("open");
+      document.body.style.overflow = "";
+    }
+
+    closeDetailModal.addEventListener("click", hideDetailModal);
+    detailModal.addEventListener("click", (e) => {
+      if (e.target === detailModal) hideDetailModal();
+    });
+
+    // Search & Filter Events
+    searchInput.addEventListener("input", (e) => {
+      searchQuery = e.target.value;
+      clearSearchBtn.classList.toggle("hidden", !searchQuery);
+      renderDocs();
+    });
+
+    clearSearchBtn.addEventListener("click", () => {
+      searchQuery = "";
+      searchInput.value = "";
+      clearSearchBtn.classList.add("hidden");
+      searchInput.focus();
+      renderDocs();
+    });
+
+    filterChips.forEach((chip) => {
+      chip.addEventListener("click", () => {
+        currentFilter = chip.dataset.filter;
+        filterChips.forEach((c) => {
+          const active = c.dataset.filter === currentFilter;
+          c.className = active
+            ? "filter-chip px-4 py-1.5 rounded-full text-sm font-semibold transition active:scale-95 bg-slate-900 text-white dark:bg-white dark:text-slate-900 shadow-sm"
+            : "filter-chip px-4 py-1.5 rounded-full text-sm font-semibold transition active:scale-95 bg-white/70 dark:bg-white/10 text-slate-600 dark:text-slate-300 border border-black/5 dark:border-white/10 hover:bg-white dark:hover:bg-white/15";
         });
-        card.addEventListener("click", () => {
-          activeCode = card.dataset.code;
-          showCoverSummary = false;
-          renderList();
-          renderDetail();
-        });
+        renderDocs();
       });
-    }
+    });
 
-    document.getElementById("toggleMode").onclick = () => {
-      showCoverSummary = !showCoverSummary;
-      renderDetail();
-    };
+    resetAllBtn.addEventListener("click", () => {
+      searchQuery = "";
+      searchInput.value = "";
+      clearSearchBtn.classList.add("hidden");
+      currentFilter = "all";
+      filterChips[0].click();
+    });
 
-    window.addEventListener("keydown", (e) => {
-      if (["INPUT", "SELECT", "TEXTAREA"].includes(document.activeElement.tagName)) return;
-      const idx = Number(e.key) - 1;
-      if (idx >= 0 && idx < DOCS.length) {
-        activeCode = DOCS[idx].code;
-        showCoverSummary = false;
-        renderList();
-        renderDetail();
+    // Close modals with Escape key
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape") {
+        hideDetailModal();
       }
     });
 
-    const dlg = document.getElementById("cfgDlg");
-    const cfgForm = document.getElementById("cfgForm");
-    document.getElementById("btnCfg").onclick = () => {
-      cfgForm.bankName.value = cfg.bankName;
-      cfgForm.accountNo.value = cfg.accountNo;
-      cfgForm.zalo.value = cfg.zalo;
-      dlg.showModal();
-    };
-    document.getElementById("closeCfg").onclick = () => dlg.close();
-    document.getElementById("resetCfg").onclick = () => {
-      cfg = { ...DEFAULT_CFG };
-      localStorage.setItem(KEY, JSON.stringify(cfg));
-      renderDetail();
-      dlg.close();
-      notify("Đã khôi phục mặc định");
-    };
-    cfgForm.onsubmit = (e) => {
-      e.preventDefault();
-      cfg = {
-        bankName: cfgForm.bankName.value.trim(),
-        accountNo: cfgForm.accountNo.value.trim(),
-        zalo: cfgForm.zalo.value.trim()
-      };
-      localStorage.setItem(KEY, JSON.stringify(cfg));
-      renderDetail();
-      dlg.close();
-      notify("Đã cập nhật STK & Zalo");
-    };
-
-    const stream = document.getElementById("chatStream");
-    function answer(text) {
-      const s = text.toLowerCase();
-      const cur = DOCS.find((d) => d.code === activeCode) || DOCS[0];
-      if (s.includes("stk") || s.includes("bvbank") || s.includes("ck")) {
-        return `STK ${cfg.accountNo} (${cfg.bankName}). File đang chọn có nội dung CK: ${cur.code} ${cur.price === 0 ? "FREE" : cur.price}.`;
-      }
-      if (s.includes("zalo") || s.includes("bill") || s.includes("file")) {
-        return `Chuyển khoản xong bạn gửi bill qua Zalo ${cfg.zalo} kèm tên tài liệu — mình sẽ gửi file riêng.`;
-      }
-      if (s.includes("0đ") || s.includes("free") || s.includes("toán")) {
-        return "Đề kiểm tra học kì I Toán 7 (Trường THCS Dương Bá Trạc, 2026–2027) đang là 0đ.";
-      }
-      if (s.includes("hóa") || s.includes("8")) {
-        return "400 bài tập Hóa học 8 (12.000đ) và Bài tập nâng cao Hóa học 8 (14.000đ, bản scan cũ, thiếu trang cuối).";
-      }
-      return `Đang xem "${cur.name}". Bạn có thể copy nội dung CK ở dưới rồi gửi bill qua Zalo ${cfg.zalo}.`;
-    }
-
-    function sendChat(text) {
-      const v = text.trim();
-      if (!v) return;
-      stream.insertAdjacentHTML("beforeend", `<div class="bubble me">${v}</div>`);
-      stream.insertAdjacentHTML("beforeend", `<div class="bubble ai">${answer(v)}</div>`);
-      stream.scrollTop = stream.scrollHeight;
-    }
-
-    document.getElementById("quickPrompts").querySelectorAll(".q-chip").forEach((b) => {
-      b.onclick = () => sendChat(b.dataset.q);
-    });
-
-    document.getElementById("chatForm").onsubmit = (e) => {
-      e.preventDefault();
-      const inp = document.getElementById("chatInp");
-      sendChat(inp.value);
-      inp.value = "";
-    };
-
-    document.getElementById("q").oninput = renderList;
-    document.getElementById("mode").onchange = renderList;
-
-    renderList();
-    renderDetail();
+    // Init
+    renderDocs();
   </script>
 </body>
 </html>
